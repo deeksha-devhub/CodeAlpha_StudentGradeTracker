@@ -10,7 +10,8 @@ public class GradeManager {
             return;
         }
         for(Student s: students){
-            System.out.println("Roll Number: "+s.getRollNumber()+" Name: "+s.getName()+" Total marks: "+s.getTotal()+" Average marks: "+String.format("%.2f", s.getAverage())+" Grade: "+s.getGrade());
+            System.out.println("Roll Number: "+s.getRollNumber()+"\nName: "+s.getName()+"\nTotal marks: "+s.getTotal()+"\nAverage marks: "+String.format("%.2f", s.getAverage())+"\nGrade: "+s.getGrade());
+            System.out.println("=============================");
         }
     }
 }
