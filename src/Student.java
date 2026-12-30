@@ -1,5 +1,5 @@
 public class Student {
-    private String rollNumber;
+    private final String rollNumber;
     private String name;
     private String email;
     private String address;
