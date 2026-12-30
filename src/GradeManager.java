@@ -47,4 +47,37 @@ public class GradeManager {
         System.out.println("Topper: "+topper.getName());
         System.out.println("Lowest: "+lowest.getName());
     }
+    public Student findByRollNumber(String rollNumber){
+        for(Student s: students){
+            if(s.getRollNumber().equalsIgnoreCase(rollNumber)){
+                return s;
+            }
+        }
+        return null;
+    }
+
+    public void searchStudent(String rollNumber){
+        Student student = findByRollNumber(rollNumber);
+
+        if(student == null){
+            System.out.println("Student not found");
+            return;
+        }
+
+        System.out.println("Name: " + student.getName());
+        System.out.println("Total marks: " + student.getTotal());
+        System.out.println("Average marks: " + String.format("%.2f", student.getAverage()));
+        System.out.println("Grade: " + student.getGrade());
+    }
+    public void deleteStudent(String rollNumber) {
+        Student student = findByRollNumber(rollNumber);
+
+        if (student == null) {
+            System.out.println("Student not found");
+            return;
+        }
+
+        students.remove(student);
+        System.out.println("Student deleted");
+    }
 }

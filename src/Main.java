@@ -9,7 +9,9 @@ public class Main {
             System.out.println("1. Add student");
             System.out.println("2. View all students");
             System.out.println("3. Summary report");
-            System.out.println("4. Exit");
+            System.out.println("4. Search");
+            System.out.println("5. Delete student");
+            System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
 
             String choice = sc.nextLine();
@@ -47,6 +49,14 @@ public class Main {
                     manager.showSummary();
                     break;
                 case "4":
+                    System.out.print("Enter roll number to search: ");
+                    manager.searchStudent(sc.nextLine());
+                    break;
+                case "5":
+                    System.out.print("Enter roll number to delete: ");
+                    manager.deleteStudent(sc.nextLine());
+                    break;
+                case "6":
                     return;
                 default:
                     System.out.print("Invalid choice");
