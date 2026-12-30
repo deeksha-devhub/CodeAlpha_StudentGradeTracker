@@ -23,4 +23,28 @@ public class GradeManager {
         }
         return false;
     }
+
+    public void showSummary(){
+        if(students.isEmpty()){
+            System.out.println("No more students");
+            return;
+        }
+        Student topper = students.get(0);
+        Student lowest = students.get(0);
+        double sum = 0;
+
+        for(Student s: students){
+            sum += s.getAverage();
+            if(s.getAverage() > topper.getAverage()){
+                topper = s;
+            }
+            if(s.getAverage() < lowest.getAverage()){
+                lowest = s;
+            }
+        }
+
+        System.out.println("Class Average: "+String.format("%.2f",sum/students.size()));
+        System.out.println("Topper: "+topper.getName());
+        System.out.println("Lowest: "+lowest.getName());
+    }
 }

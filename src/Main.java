@@ -8,7 +8,8 @@ public class Main {
             System.out.println("===== Student Grade Tracker =====");
             System.out.println("1. Add student");
             System.out.println("2. View all students");
-            System.out.println("3. Exit");
+            System.out.println("3. Summary report");
+            System.out.println("4. Exit");
             System.out.print("Enter your choice: ");
 
             String choice = sc.nextLine();
@@ -43,6 +44,9 @@ public class Main {
                     manager.viewAll();
                     break;
                 case "3":
+                    manager.showSummary();
+                    break;
+                case "4":
                     return;
                 default:
                     System.out.print("Invalid choice");
