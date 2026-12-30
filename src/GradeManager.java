@@ -14,4 +14,13 @@ public class GradeManager {
             System.out.println("=============================");
         }
     }
+
+    public boolean  isRollNumberTaken(String rollNumber){
+        for(Student s: students){
+            if(s.getRollNumber().equalsIgnoreCase(rollNumber)){
+                return true;
+            }
+        }
+        return false;
+    }
 }

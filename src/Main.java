@@ -14,8 +14,7 @@ public class Main {
             String choice = sc.nextLine();
             switch(choice){
                 case "1":
-                    System.out.print("Enter RollNumber: ");
-                    String rollNumber = sc.nextLine();
+                    String rollNumber = readRollNumber(sc, manager);
 
                     System.out.print("Enter name: ");
                     String name = sc.nextLine();
@@ -29,13 +28,9 @@ public class Main {
                     System.out.print("Enter phoneNumber: ");
                     String phonenumber = sc.nextLine();
 
-                    System.out.print("Enter Java mark: ");
+
                     int javaMarks = readMark(sc, "Java");
-
-                    System.out.print("Enter DBMS mark: ");
                     int dbmsMarks = readMark(sc, "DBMS");
-
-                    System.out.print("Enter Maths mark: ");
                     int MathsMarks = readMark(sc, "Maths");
 
                     Student student = new Student(rollNumber, name, email, address,
@@ -65,6 +60,21 @@ public class Main {
             }
             catch (NumberFormatException e){
                 System.out.println("Please enter a number");
+            }
+        }
+    }
+
+    static String readRollNumber(Scanner sc, GradeManager manager){
+        while(true){
+            System.out.print("Enter the roll number: ");
+            String rollNumber = sc.nextLine();
+
+            if(rollNumber.isBlank()){
+                System.out.println("Roll number cannot be empty");
+            }else if(manager.isRollNumberTaken(rollNumber)){
+                System.out.println("Roll number already exists");
+            }else{
+                return rollNumber;
             }
         }
     }
