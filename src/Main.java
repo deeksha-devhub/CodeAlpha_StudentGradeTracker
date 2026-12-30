@@ -30,13 +30,13 @@ public class Main {
                     String phonenumber = sc.nextLine();
 
                     System.out.print("Enter Java mark: ");
-                    int javaMarks = Integer.parseInt(sc.nextLine());
+                    int javaMarks = readMark(sc, "Java");
 
                     System.out.print("Enter DBMS mark: ");
-                    int dbmsMarks = Integer.parseInt(sc.nextLine());
+                    int dbmsMarks = readMark(sc, "DBMS");
 
                     System.out.print("Enter Maths mark: ");
-                    int MathsMarks = Integer.parseInt(sc.nextLine());
+                    int MathsMarks = readMark(sc, "Maths");
 
                     Student student = new Student(rollNumber, name, email, address,
                             phonenumber, javaMarks, dbmsMarks, MathsMarks);
@@ -53,6 +53,19 @@ public class Main {
                     System.out.print("Invalid choice");
             }
         }
-
+    }
+    static int readMark(Scanner sc, String subject){
+        while(true){
+            System.out.print("Enter " + subject + " mark: ");
+            try{
+                int mark = Integer.parseInt(sc.nextLine());
+                if (mark >= 0 && mark <= 100) {
+                    return mark;
+                }System.out.println("Mark must be between 0 and 100");
+            }
+            catch (NumberFormatException e){
+                System.out.println("Please enter a number");
+            }
+        }
     }
 }
